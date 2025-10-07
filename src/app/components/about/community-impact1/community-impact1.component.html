@@ -1,0 +1,45 @@
+<section class="py-20 bg-gray-900">
+  <div class="data">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4 text-white">{{ title }}</h2>
+        <p class="text-xl text-gray-400 max-w-3xl mx-auto">{{ description }}</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+        <div class="bg-gray-800/50 p-8 rounded-lg border border-gray-700">
+          <h3 class="text-2xl font-semibold mb-6 text-white">{{ proBonoTitle }}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div *ngFor="let project of proBonoProjects" class="p-4 bg-gray-800 rounded-lg">
+              <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+                <i class="{{ project.icon }} ri-lg text-primary"></i>
+              </div>
+              <h4 class="text-lg font-medium mb-2 text-white">{{ project.title }}</h4>
+              <p class="text-gray-400">{{ project.description }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gray-800/50 p-8 rounded-lg border border-gray-700">
+          <h3 class="text-2xl font-semibold mb-6 text-white">{{ educationTitle }}</h3>
+          <div *ngFor="let stat of educationStats" class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-gray-300">{{ stat.label }}</span>
+              <span class="text-primary font-semibold">{{ stat.value }}</span>
+            </div>
+            <div class="w-full bg-gray-700 rounded-full h-2">
+              <div class="bg-primary h-2 rounded-full" [style.width.%]="stat.percentage"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center">
+        <h3 class="text-2xl font-semibold mb-8 text-white">{{ partnersTitle }}</h3>
+        <div class="flex flex-wrap justify-center gap-8">
+          <div *ngFor="let partner of partners"
+            class="w-32 h-16 bg-gray-800 rounded-lg flex items-center justify-center">
+            <i class="{{ partner.icon }} ri-2x text-gray-400"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

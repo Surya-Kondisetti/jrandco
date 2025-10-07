@@ -1,0 +1,9 @@
+<div class="accordion-item bg-gray-800 rounded-lg overflow-hidden border border-gray-700" [class.active]="isActive">
+  <button (click)="toggleAccordion()" class="flex justify-between items-center w-full p-6 text-left">
+    <h3 class="text-lg font-medium text-white">{{ faq.question }}</h3>
+    <i class="ri-arrow-down-s-line text-primary ri-lg transition-transform accordion-icon" [class.ri-arrow-up-s-line]="isActive"></i>
+  </button>
+  <div class="px-6 pb-6 accordion-content" [style.max-height]="isActive ? '1000px' : '0'" [style.opacity]="isActive ? '1' : '0'">
+    <p class="text-gray-400">{{ faq.answer }}</p>
+  </div>
+</div>

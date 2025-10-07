@@ -1,0 +1,11 @@
+header.bg-white-900 {
+  background-color: #ffffff; /* or any other color you prefer */
+  transition: none; /* Ensures no transition effects change the background */
+}
+
+img{
+  max-width: 23%;
+}
+nav{
+  margin-left: -20% !important;
+}

@@ -1,0 +1,76 @@
+<section class="bg-gray-900 py-20">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">
+        Find answers to common questions about our specific legal services and how we can help you.
+      </p>
+    </div>
+    <div class="max-w-4xl mx-auto">
+      <!-- FAQ Search -->
+      <div class="relative mb-10">
+        <input type="text" placeholder="Search for answers..." [(ngModel)]="searchQuery"
+          class="w-full bg-gray-800 border border-gray-700 text-white px-5 py-4 pr-12 rounded focus:outline-none focus:border-primary">
+        <button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+          <i class="ri-search-line ri-lg"></i>
+        </button>
+      </div>
+
+      <!-- FAQ Tabs -->
+      <div class="mb-8 flex justify-center">
+        <div class="inline-flex bg-gray-800 rounded-full p-1">
+          <button *ngFor="let tab of faqCategories" (click)="setActiveTab(tab)"
+            class="px-4 py-2 rounded-full whitespace-nowrap text-sm"
+            [class.tab-active]="activeTab === tab"
+            [class.text-gray-400]="activeTab !== tab"
+            [class.hover:text-white]="activeTab !== tab">
+            {{ tab }}
+          </button>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="space-y-4">
+        <app-faq-item *ngFor="let faq of filteredFAQs" [faq]="faq"></app-faq-item>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bg-gray-900 py-20">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">
+        Find answers to common questions about our specific legal services and how we can help you.
+      </p>
+    </div>
+    <div class="max-w-4xl mx-auto">
+      <!-- FAQ Search -->
+      <div class="relative mb-10">
+        <input type="text" placeholder="Search for answers..." [(ngModel)]="searchQuery"
+               class="w-full bg-gray-800 border border-gray-700 text-white px-5 py-4 pr-12 rounded focus:outline-none focus:border-primary">
+        <button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+          <i class="ri-search-line ri-lg"></i>
+        </button>
+      </div>
+
+      <!-- FAQ Tabs -->
+      <div class="mb-8 flex justify-center">
+        <div class="inline-flex bg-gray-800 rounded-full p-1">
+          <button *ngFor="let tab of faqCategories" (click)="setActiveTab(tab)"
+                  class="px-4 py-2 rounded-full whitespace-nowrap text-sm"
+                  [class.tab-active]="activeTab === tab"
+                  [class.text-gray-400]="activeTab !== tab"
+                  [class.hover:text-white]="activeTab !== tab">
+            {{ tab }}
+          </button>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="space-y-4">
+        <app-faq-item *ngFor="let faq of filteredFAQs" [faq]="faq"></app-faq-item>
+      </div>
+    </div>
+  </div>
+</section>

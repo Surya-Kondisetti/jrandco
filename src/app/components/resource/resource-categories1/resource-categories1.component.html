@@ -1,0 +1,24 @@
+<section class="py-20 bg-[#0f172a]">
+  <div class="container mx-auto px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-12 text-white text-center">{{ title }}</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div *ngFor="let resource of featuredResources" class="bg-gray-800 rounded-lg overflow-hidden border border-gray-700">
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 bg-primary/20 text-primary text-sm rounded-full">{{ resource.type }}</span>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3 text-white">{{ resource.title }}</h3>
+            <p class="text-gray-400 mb-6">{{ resource.description }}</p>
+            <div class="flex items-center">
+              <a href="#" class="px-6 py-3 bg-primary text-white hover:bg-primary/90 transition-colors rounded-button whitespace-nowrap flex items-center">
+                <span class="mr-2">{{ resource.actionText }}</span>
+                <i [class]="resource.icon"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

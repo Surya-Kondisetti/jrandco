@@ -1,0 +1,24 @@
+<div class="service-card bg-gray-800 rounded-lg overflow-hidden border border-gray-700 hover:border-primary">
+  <div class="p-8">
+    <div class="w-16 h-16 flex items-center justify-center bg-blue-500/20 rounded-full mb-6">
+      <i class="{{ service.icon }} ri-2x {{ service.iconColor }}"></i>
+    </div>
+    <h3 class="text-xl font-semibold text-white mb-3">{{ service.name }}</h3>
+    <p class="text-gray-400 mb-4">{{ service.description }}</p>
+    <div class="mb-4">
+      <span class="text-sm font-medium text-gray-300">Starting from</span>
+      <div class="text-primary text-xl font-bold">{{ service.price }}</div>
+    </div>
+    <ul class="space-y-2 mb-6">
+      <li class="flex items-start" *ngFor="let feature of service.features">
+        <i class="ri-check-line text-primary mt-1 mr-2"></i>
+        <span class="text-gray-400">{{ feature }}</span>
+      </li>
+    </ul>
+    <a href="#" class="block">
+      <button class="w-full bg-primary hover:bg-opacity-90 text-white py-3 !rounded-button whitespace-nowrap">
+        Learn More
+      </button>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<section class="py-20 bg-gray-900">
+  <div class="data">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4 text-white">{{ title }}</h2>
+        <p class="text-xl text-gray-400 max-w-3xl mx-auto">{{ description }}</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+        <div *ngFor="let award of awards" class="bg-gray-800 p-6 rounded-lg text-center border border-gray-700">
+          <div class="w-16 h-16 mx-auto flex items-center justify-center mb-4">
+            <i class="{{ award.icon }} ri-2x text-primary"></i>
+          </div>
+          <h3 class="text-lg font-semibold mb-2 text-white">{{ award.title }}</h3>
+          <p class="text-gray-400 mb-2">{{ award.source }}</p>
+          <p class="text-primary">{{ award.year }}</p>
+        </div>
+      </div>
+      <div class="bg-gray-800/50 p-8 rounded-lg border border-gray-700">
+        <h3 class="text-2xl font-semibold mb-6 text-white text-center">{{ certificationsTitle }}</h3>
+        <div class="flex flex-wrap justify-center gap-8">
+          <div *ngFor="let certification of certifications" class="p-4 flex flex-col items-center">
+            <div class="w-12 h-12 flex items-center justify-center mb-3">
+              <i class="{{ certification.icon }} ri-2x text-primary"></i>
+            </div>
+            <span class="text-gray-300 text-center">{{ certification.label }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

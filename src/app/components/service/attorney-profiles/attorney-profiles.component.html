@@ -1,0 +1,28 @@
+<section class="bg-gray-900 py-20">
+  <div class="data">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-white mb-4">Meet Our Expert Attorneys</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          Our team of specialized attorneys brings decades of combined experience across all practice areas.
+        </p>
+      </div>
+      <div class="relative">
+        <div class="overflow-x-auto pb-4 users">
+          <div class="flex space-x-6 min-w-max">
+            <app-attorney-card *ngFor="let attorney of visibleAttorneys" [attorney]="attorney"></app-attorney-card>
+          </div>
+        </div>
+        <!-- Navigation arrows -->
+        <button (click)="prev()"
+          class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 w-12 h-12 flex items-center justify-center bg-gray-800 text-white rounded-full shadow-lg z-10 opacity-75 hover:opacity-100">
+          <i class="ri-arrow-left-s-line ri-lg"></i>
+        </button>
+        <button (click)="next()"
+          class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 w-12 h-12 flex items-center justify-center bg-gray-800 text-white rounded-full shadow-lg z-10 opacity-75 hover:opacity-100">
+          <i class="ri-arrow-right-s-line ri-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

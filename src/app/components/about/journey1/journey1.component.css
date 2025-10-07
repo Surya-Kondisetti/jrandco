@@ -1,0 +1,57 @@
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: #8E6FF7;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #8E6FF7;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.relative {
+  position: relative;
+}
+
+.mb-16 {
+  margin-bottom: 4rem;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Ensure the timeline items are positioned correctly */
+.grid {
+  display: grid;
+}
+
+.md\:grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.md\:text-right {
+  text-align: right;
+}
+
+.md\:pr-16 {
+  padding-right: 4rem;
+}
+
+.md\:pl-16 {
+  padding-left: 4rem;
+}
+.data{
+  margin: 0% 5%;
+}

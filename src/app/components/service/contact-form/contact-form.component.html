@@ -1,0 +1,143 @@
+<section class="bg-gray-800 py-20">
+  <div class="container mx-auto px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-3xl font-bold text-white mb-6">Request a Service Consultation</h2>
+          <p class="text-gray-400 mb-8">
+            Complete the form below to request a consultation with one of our specialized attorneys. We'll respond within 24 hours to schedule your appointment.
+          </p>
+          <div class="space-y-6 mb-8">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 flex items-center justify-center bg-primary bg-opacity-20 rounded-full">
+                <i class="ri-shield-check-line text-primary ri-lg"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-medium">Confidential Consultation</h3>
+                <p class="text-gray-400 text-sm">Your information is protected by attorney-client privilege</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 flex items-center justify-center bg-primary bg-opacity-20 rounded-full">
+                <i class="ri-time-line text-primary ri-lg"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-medium">Quick Response</h3>
+                <p class="text-gray-400 text-sm">Receive a response within 24 hours</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 flex items-center justify-center bg-primary bg-opacity-20 rounded-full">
+                <i class="ri-calendar-check-line text-primary ri-lg"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-medium">Flexible Scheduling</h3>
+                <p class="text-gray-400 text-sm">In-person, video, or phone consultations available</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-gray-900 p-6 rounded-lg border border-gray-700">
+            <h3 class="text-white font-semibold mb-4">Emergency Legal Support</h3>
+            <p class="text-gray-400 mb-4">
+              Need immediate legal assistance? Our emergency support line is available 24/7 for urgent legal matters.
+            </p>
+            <div class="flex items-center">
+              <div class="w-10 h-10 flex items-center justify-center bg-red-500/20 rounded-full mr-3">
+                <i class="ri-phone-line text-red-400"></i>
+              </div>
+              <span class="text-white font-medium">(800) 555-8765</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gray-900 rounded-lg p-8 border border-gray-700">
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label class="block text-gray-400 text-sm mb-2" for="name">Full Name</label>
+                <input type="text" id="name" formControlName="name"
+                  class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:border-primary"
+                  placeholder="Your full name">
+              </div>
+              <div>
+                <label class="block text-gray-400 text-sm mb-2" for="email">Email Address</label>
+                <input type="email" id="email" formControlName="email"
+                  class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:border-primary"
+                  placeholder="Your email address">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label class="block text-gray-400 text-sm mb-2" for="phone">Phone Number</label>
+                <input type="tel" id="phone" formControlName="phone"
+                  class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:border-primary"
+                  placeholder="Your phone number">
+              </div>
+              <div>
+                <label class="block text-gray-400 text-sm mb-2" for="service">Service Category</label>
+                <div class="relative">
+                  <select id="service" formControlName="service"
+                    class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:border-primary appearance-none pr-8">
+                    <option value="">Select a service</option>
+                    <option value="corporate">Corporate Law</option>
+                    <option value="ip">Intellectual Property</option>
+                    <option value="realestate">Real Estate Law</option>
+                    <option value="family">Family Law</option>
+                    <option value="immigration">Immigration Law</option>
+                    <option value="employment">Employment Law</option>
+                  </select>
+                  <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                    <i class="ri-arrow-down-s-line text-gray-400"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mb-6">
+              <label class="block text-gray-400 text-sm mb-2" for="attorney">Preferred Attorney (Optional)</label>
+              <div class="relative">
+                <select id="attorney" formControlName="attorney"
+                  class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:border-primary appearance-none pr-8">
+                  <option value="">No preference</option>
+                  <option value="kreynolds">Katherine Reynolds, J.D.</option>
+                  <option value="dchen">David Chen, J.D.</option>
+                  <option value="mjohnson">Michelle Johnson, J.D.</option>
+                  <option value="crodriguez">Carlos Rodriguez, J.D.</option>
+                  <option value="psharma">Priya Sharma, J.D.</option>
+                </select>
+                <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                  <i class="ri-arrow-down-s-line text-gray-400"></i>
+                </div>
+              </div>
+            </div>
+            <div class="mb-6">
+              <label class="block text-gray-400 text-sm mb-2" for="message">Brief Description of Your Case</label>
+              <textarea id="message" rows="4" formControlName="message"
+                class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:border-primary"
+                placeholder="Please provide a brief overview of your legal needs"></textarea>
+            </div>
+            <div class="mb-6">
+              <label class="block text-gray-400 text-sm mb-2">Preferred Contact Method</label>
+              <div class="space-y-2">
+                <label class="custom-radio" *ngFor="let method of contactMethods">
+                  <input type="radio" formControlName="contactMethod" [value]="method.id">
+                  <span class="radio-mark"></span>
+                  <span class="text-gray-400">{{ method.name }}</span>
+                </label>
+              </div>
+            </div>
+            <div class="mb-6">
+              <label class="custom-checkbox">
+                <input type="checkbox" formControlName="agreeTerms">
+                <span class="checkmark"></span>
+                <span class="text-gray-400 text-sm">I agree to the privacy policy and terms of service</span>
+              </label>
+            </div>
+            <button type="submit" [disabled]="!contactForm.valid"
+              class="w-full bg-primary hover:bg-opacity-90 text-white py-3 !rounded-button whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
+              Submit Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

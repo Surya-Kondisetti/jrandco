@@ -1,0 +1,6 @@
+.data{
+  margin: 0 5%;
+}
+.users::-webkit-scrollbar{
+  display: none !important;
+}

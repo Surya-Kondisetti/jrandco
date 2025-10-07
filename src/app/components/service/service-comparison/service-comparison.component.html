@@ -1,0 +1,57 @@
+<section class="bg-gray-800 py-20">
+  <div class="data">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-white mb-4">Service Packages Comparison</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          Compare our service packages to find the right level of legal support for your specific needs and budget.
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[1000px] border-collapse">
+          <thead>
+            <tr>
+              <th class="p-4 text-left bg-gray-900 text-white font-semibold rounded-tl-lg"></th>
+              <th *ngFor="let pkg of packages" class="p-4 text-center bg-gray-900 text-white font-semibold"
+                [class.bg-primary]="pkg.isRecommended" [class.bg-opacity-10]="pkg.isRecommended"
+                [class.border-2]="pkg.isRecommended" [class.border-primary]="pkg.isRecommended">
+                <div class="mb-2">{{ pkg.name }}</div>
+                <div class="text-primary text-2xl font-bold">{{ pkg.price }}</div>
+                <div class="text-sm text-gray-400">{{ pkg.period }}</div>
+                <div *ngIf="pkg.isRecommended"
+                  class="mt-2 inline-block bg-primary text-white text-xs px-2 py-1 rounded-full">Recommended</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let feature of packages[0].features; let i = index">
+              <td class="p-4 border-t border-gray-700 font-medium text-white">{{ feature.name }}</td>
+              <td *ngFor="let pkg of packages" class="p-4 border-t border-gray-700 text-center"
+                [class.text-white]="pkg.isRecommended" [class.bg-primary]="pkg.isRecommended"
+                [class.bg-opacity-5]="pkg.isRecommended" [class.border-x-2]="pkg.isRecommended"
+                [class.border-primary]="pkg.isRecommended">
+                <ng-container *ngIf="isBoolean(pkg.features[i].value); else showValue">
+                  <i *ngIf="pkg.features[i].value" class="ri-check-line text-primary ri-lg"></i>
+                  <i *ngIf="!pkg.features[i].value" class="ri-close-line text-gray-500 ri-lg"></i>
+                </ng-container>
+                <ng-template #showValue>{{ pkg.features[i].value }}</ng-template>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-4 border-t border-gray-700 rounded-bl-lg"></td>
+              <td *ngFor="let pkg of packages" class="p-4 border-t border-gray-700 text-center"
+                [class.bg-primary]="pkg.isRecommended" [class.bg-opacity-5]="pkg.isRecommended"
+                [class.border-x-2]="pkg.isRecommended" [class.border-b-2]="pkg.isRecommended"
+                [class.border-primary]="pkg.isRecommended" [class.rounded-br-lg]="pkg.name === 'Enterprise'">
+                <button class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-button whitespace-nowrap"
+                  [class.bg-primary]="pkg.isRecommended" [class.hover:bg-opacity-90]="pkg.isRecommended">
+                  Select Plan
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

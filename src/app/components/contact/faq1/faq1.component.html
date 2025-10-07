@@ -1,0 +1,21 @@
+<section class="py-20 bg-gray-900">
+  <div class="container mx-auto px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold mb-4 text-white">Frequently Asked Questions</h2>
+        <p class="text-xl text-gray-400">Find answers to common questions about our services and contact process.</p>
+      </div>
+      <div class="space-y-4">
+        <div class="bg-gray-800 p-6 rounded-lg border border-gray-700" *ngFor="let faq of faqs">
+          <button (click)="toggleAccordion(faq)" class="flex justify-between items-center w-full p-4 text-left">
+            <h3 class="text-lg font-medium text-white">{{ faq.question }}</h3>
+            <i class="ri-arrow-down-s-line text-primary ri-lg transition-transform accordion-icon" [class.ri-arrow-up-s-line]="faq.isActive"></i>
+          </button>
+          <div class="px-4 pb-4 accordion-content" [style.max-height]="faq.isActive ? '1000px' : '0'" [style.opacity]="faq.isActive ? '1' : '0'">
+            <p class="text-gray-400">{{ faq.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

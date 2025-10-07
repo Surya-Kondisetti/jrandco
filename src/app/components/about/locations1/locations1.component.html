@@ -1,0 +1,45 @@
+<section class="py-20 bg-[#0f172a]">
+  <div class="data">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4 text-white">{{ title }}</h2>
+        <p class="text-xl text-gray-400 max-w-3xl mx-auto">{{ description }}</p>
+      </div>
+      <div class="map-container w-full h-96 rounded-lg mb-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0f172a]/70"></div>
+        <div class="absolute bottom-6 left-6 bg-gray-800/90 p-4 rounded-lg border border-gray-700">
+          <h3 class="text-lg font-medium text-white mb-1">{{ globalHeadquarters }}</h3>
+          <p class="text-gray-400">{{ globalLocation }}</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div *ngFor="let location of locations" class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+          <div class="flex items-start mb-4">
+            <div class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/20 mr-4">
+              <i class="ri-map-pin-line text-primary"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-white">{{ location.city }}</h3>
+              <p class="text-gray-400">{{ location.label }}</p>
+            </div>
+          </div>
+          <p class="text-gray-300 mb-4">{{ location.address }}</p>
+          <div class="flex items-center text-gray-400 mb-2">
+            <i class="ri-phone-line mr-2"></i>
+            <span>{{ location.phone }}</span>
+          </div>
+          <div class="flex items-center text-gray-400 mb-4">
+            <i class="ri-mail-line mr-2"></i>
+            <span>{{ location.email }}</span>
+          </div>
+          <div class="border-t border-gray-700 pt-4 mt-4">
+            <p class="text-gray-400 mb-2"><span class="text-white">Hours:</span> {{ location.hours }}</p>
+            <button
+              class="mt-2 px-4 py-2 bg-primary text-white hover:bg-primary/90 transition-colors rounded-button whitespace-nowrap">Schedule
+              a Visit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

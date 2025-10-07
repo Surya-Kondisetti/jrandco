@@ -1,0 +1,30 @@
+<section class="py-20 bg-gray-900">
+  <div class="data">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+        <div class="lg:col-span-2">
+          <h2 class="text-3xl font-bold mb-6 text-white">{{ missionTitle }}</h2>
+          <div class="flex items-start mb-6">
+            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+              <i class="ri-focus-3-line ri-lg text-primary"></i>
+            </div>
+            <p class="text-xl text-gray-300">{{ missionDescription }}</p>
+          </div>
+          <p class="text-gray-400 mt-6">{{ missionAdditional }}</p>
+        </div>
+        <div class="lg:col-span-3">
+          <h2 class="text-3xl font-bold mb-8 text-white">{{ valuesTitle }}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div *ngFor="let value of values" class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+              <div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+                <i class="{{ value.icon }} ri-lg text-primary"></i>
+              </div>
+              <h3 class="text-xl font-semibold mb-3 text-white">{{ value.title }}</h3>
+              <p class="text-gray-400">{{ value.description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

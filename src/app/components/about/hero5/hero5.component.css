@@ -1,0 +1,13 @@
+.hero-section {
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.3)), url('../../../../assets/1.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.stat-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+.data {
+  margin: 0% 5%;
+}

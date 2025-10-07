@@ -1,0 +1,24 @@
+<div class="w-72 bg-gray-800 rounded-lg overflow-hidden border border-gray-700">
+ 
+  <div class="p-6">
+    <h3 class="text-xl font-semibold text-white mb-1">{{ attorney.name }}</h3>
+    <p class="text-primary mb-3">{{ attorney.title }}</p>
+    <div class="space-y-2 text-gray-400 text-sm mb-4">
+      <div class="flex items-center">
+        <i class="ri-briefcase-line mr-2"></i>
+        <span>{{ attorney.experience }}</span>
+      </div>
+      <div class="flex items-center">
+        <i class="ri-graduation-cap-line mr-2"></i>
+        <span>{{ attorney.education }}</span>
+      </div>
+      <div class="flex items-center">
+        <i class="ri-translate-2 mr-2"></i>
+        <span>{{ attorney.languages }}</span>
+      </div>
+    </div>
+    <button class="w-full bg-primary hover:bg-opacity-90 text-white py-2 !rounded-button whitespace-nowrap">
+      Book Consultation
+    </button>
+  </div>
+</div>
